@@ -15,10 +15,18 @@
       return p.split("-").map(function (q) { return q.charAt(0).toUpperCase() + "."; }).join("-");
     }).join(" ");
   }
+  function editoresAPA() {
+    var L = M.libro, ed = [L.editor].concat((L.coeditores || "").split(/;\s*/)).filter(Boolean);
+    if (!L.editor) return "";
+    var n = ed.map(function (x) { var a = x.trim().split(/\s+/);
+      var k = a.length >= 4 ? 2 : (a.length === 3 ? 2 : 1); var ap = a.slice(-k).join("-"), no = a.slice(0, -k).join(" ");
+      return (no ? iniciales(no) + " " : "") + ap; });
+    return (n.length > 1 ? n.slice(0, -1).join(", ") + " y " + n[n.length - 1] : n[0]) + (n.length > 1 ? " (Eds.), " : " (Ed.), ");
+  }
   function citaAPA(t) {
     var a = t.autores.map(function (x) { return x.apellidos + (x.nombres ? ", " + iniciales(x.nombres) : ""); });
     var lista = a.length > 1 ? a.slice(0, -1).join(", ") + ", y " + a[a.length - 1] : a[0];
-    return lista + " (2026). " + t.titulo + ". En " + M.libro.titulo + " (" + M.libro.subtitulo + ")" +
+    return lista + " (2026). " + t.titulo + ". En " + editoresAPA() + M.libro.titulo + " (" + M.libro.subtitulo + ")" +
       (t.pagina ? " (p. " + t.pagina + ")" : "") + ". Instituto Politécnico Nacional, UPIIP. " + D.url + "memorias.html#" + t.clave;
   }
   function citaIEEE(t) {
@@ -171,13 +179,37 @@
     var L = M.libro;
     $("pres").innerHTML = M.presentacion.map(function (p) { return "<p>" + txt(p) + "</p>"; }).join("");
     $("libro").innerHTML = '<table class="lista"><tbody>' + [
-      ["Título", L.titulo + ". " + L.subtitulo], ["Coordinadores", L.coordinadores.replace(/;\s*/g, ", ")],
+      ["Título", L.titulo + ". " + L.subtitulo], [L.rol_editor || "Editor", L.editor], [L.rol_coeditores || "Coeditores", (L.coeditores || "").replace(/;\s*/g, ", ")],
+      ["Coordinación general del congreso", L.coordinadores.replace(/;\s*/g, ", ")],
       ["Edición", L.edicion], ["ISBN", L.isbn], ["Formato", L.formato], ["Sede", L.sede + ", " + L.lugar], ["Contacto", L.correo]
     ].filter(function (f) { return f[1]; }).map(function (f) { return "<tr><td><b>" + esc(f[0]) + "</b></td><td>" + txt(f[1]) + "</td></tr>"; }).join("") + "</tbody></table>";
     $("m-comites").innerHTML = grupos(M.comites, "actividad", "nombre");
     $("directorio").innerHTML =
       "<div><b>Instituto Politécnico Nacional</b>" + M.directorio_ipn.map(function (r) { return esc(r.nombre) + "<br><small>" + esc(r.cargo) + "</small>"; }).join("<br>") + "</div>" +
       "<div><b>UPIIP Campus Palenque</b>" + M.directorio_upiip.map(function (r) { return esc(r.nombre) + "<br><small>" + esc(r.cargo) + "</small>"; }).join("<br>") + "</div>";
+  }
+
+  // ---------------------------------------------------------- el congreso en cifras
+  function pintaCifras() {
+    var X = M.cifras;
+    if (!X || !X.secciones || !X.secciones.length) return;
+    $("b-cifras").hidden = false;
+    var nf = 0, nt = 0;
+    $("l-cifras").innerHTML = X.secciones.map(function (s) {
+      return (s.titulo ? "<h2>" + esc(s.titulo) + "</h2>" : "") + s.bloques.map(function (b) {
+        if (b.tipo === "texto") return "<p>" + esc(b.texto) + "</p>";
+        if (b.tipo === "tabla") {
+          nt++;
+          return '<table class="cifras"><caption>Tabla ' + nt + ". " + esc(b.titulo) + "</caption><thead><tr>" +
+            b.encabezados.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+            b.filas.map(function (f) { return "<tr>" + f.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") +
+            "</tbody></table>";
+        }
+        nf++;
+        return '<figure class="cifra"><a href="' + esc(b.imagen) + '" target="_blank" rel="noopener"><img loading="lazy" src="' +
+          esc(b.imagen) + '" alt="' + esc(b.titulo) + '"></a><figcaption>Figura ' + nf + ". " + esc(b.titulo) + "</figcaption></figure>";
+      }).join("");
+    }).join("");
   }
 
   // ---------------------------------------------------------- ir a un trabajo (#CONASIFE-2026-NNN)
@@ -193,11 +225,11 @@
   $("m-sub").innerHTML = esc(M.totales.trabajos) + " trabajos · " + esc(M.totales.autores) + " autoras y autores · " +
     esc(L.fechas) + " · " + esc(L.lugar) + ' · <a href="' + esc(D.pdf.memorias) + '" download>Descargar PDF</a>';
   if (M.aclaracion) $("m-nota").textContent = M.aclaracion;
-  filtraEjes(); pinta(); pintaAutores(); pintaEjes(); pintaPresentacion();
+  filtraEjes(); pinta(); pintaAutores(); pintaEjes(); pintaPresentacion(); pintaCifras();
   var activa = C.pestanas(document.querySelector(".pestanas"));
   var h = decodeURIComponent(location.hash.slice(1));
   if (/^CONASIFE-2026-\d+$/.test(h)) { activa("trabajos", true); setTimeout(function () { irA(h); }, 0); }
-  else activa(["trabajos", "autores", "ejes", "presentacion"].indexOf(h) >= 0 ? h : "trabajos", true);
+  else activa(["trabajos", "autores", "ejes", "cifras", "presentacion"].indexOf(h) >= 0 ? h : "trabajos", true);
   window.addEventListener("hashchange", function () {
     var x = location.hash.slice(1);
     if (/^CONASIFE-2026-\d+$/.test(x)) irA(x);

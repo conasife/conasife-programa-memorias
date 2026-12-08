@@ -151,6 +151,18 @@ table.lista td.cuando { white-space:nowrap; color:var(--guinda); font-weight:bol
 .indice-autores button { background:none; border:none; color:var(--guinda); cursor:pointer; padding:0 2px; text-decoration:underline; font-size:.9rem; }
 .ejes-lista h3 { margin-top:18px; }
 .ejes-lista ol { margin:4px 0 0; }
+/* El congreso en cifras */
+#l-cifras h2 { margin-top:28px; }
+table.cifras { border-collapse:collapse; width:100%; max-width:760px; margin:14px 0 22px; font-size:.95rem; }
+table.cifras caption { text-align:left; color:var(--gris); padding-bottom:6px; }
+table.cifras th { background:var(--guinda); color:#fff; text-align:left; padding:7px 10px; }
+table.cifras td { padding:6px 10px; border-bottom:1px solid var(--linea); }
+table.cifras td + td, table.cifras th + th { text-align:right; white-space:nowrap; }
+table.cifras tbody tr:nth-child(even) { background:var(--rosa2); }
+#l-cifras { display:block; }
+figure.cifra { margin:0 0 26px; max-width:900px; }
+figure.cifra img { width:100%; height:auto; border:1px solid var(--linea); }
+figure.cifra figcaption { color:var(--gris); font-size:.92rem; margin-top:6px; }
 .grupo { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
 .grupo div { background:var(--rosa2); padding:12px 14px; }
 .grupo b { color:var(--guinda); display:block; margin-bottom:4px; }
