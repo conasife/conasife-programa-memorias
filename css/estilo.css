@@ -151,6 +151,19 @@ table.lista td.cuando { white-space:nowrap; color:var(--guinda); font-weight:bol
 .indice-autores button { background:none; border:none; color:var(--guinda); cursor:pointer; padding:0 2px; text-decoration:underline; font-size:.9rem; }
 .ejes-lista h3 { margin-top:18px; }
 .ejes-lista ol { margin:4px 0 0; }
+/* Inicio: escenario evitado */
+.impacto { background:var(--guinda); color:#fff; padding:30px 28px; margin:28px 0 0; border-top:4px solid var(--dorado); }
+.impacto h2 { color:#fff; margin-top:0; }
+.impacto .intro { color:#f3e9ee; max-width:860px; }
+.impacto-cifras { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin:18px 0 20px; }
+.impacto-cifras div { background:rgba(255,255,255,.08); border-left:3px solid var(--dorado); padding:12px 14px; }
+.impacto-cifras b { font-size:1.9rem; line-height:1.05; }
+.impacto-cifras small { margin-left:6px; color:#f3e9ee; }
+.impacto-cifras span { display:block; margin-top:4px; }
+.impacto-cifras em { display:block; font-style:normal; font-size:.85rem; color:#e6d3dc; margin-top:2px; }
+.impacto .boton { background:#fff; color:var(--guinda); }
+@media (max-width:860px) { .impacto-cifras { grid-template-columns:repeat(2, 1fr); } .impacto { padding:24px 18px; } }
+
 /* El congreso en cifras */
 #l-cifras h2 { margin-top:28px; }
 table.cifras { border-collapse:collapse; width:100%; max-width:760px; margin:14px 0 22px; font-size:.95rem; }
