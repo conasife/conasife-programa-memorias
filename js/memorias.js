@@ -198,9 +198,14 @@
     $("l-cifras").innerHTML = X.secciones.map(function (s) {
       return (s.titulo ? "<h2>" + esc(s.titulo) + "</h2>" : "") + s.bloques.map(function (b) {
         if (b.tipo === "texto") return "<p>" + esc(b.texto) + "</p>";
+        if (b.tipo === "tabla" && b.estilo === "referencias") {
+          return "<h3>" + esc(b.titulo) + '</h3><ol class="refs-cifras">' + b.filas.map(function (f) {
+            return "<li>" + esc(f[1]) + (f[2] ? ' <a href="' + esc(f[2]) + '" target="_blank" rel="noopener">' + esc(f[2]) + "</a>" : "") + "</li>";
+          }).join("") + "</ol>";
+        }
         if (b.tipo === "tabla") {
           nt++;
-          return '<table class="cifras"><caption>Tabla ' + nt + ". " + esc(b.titulo) + "</caption><thead><tr>" +
+          return '<table class="cifras' + (b.estilo === "normativa" ? " normativa" : "") + '"><caption>Tabla ' + nt + ". " + esc(b.titulo) + "</caption><thead><tr>" +
             b.encabezados.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
             b.filas.map(function (f) { return "<tr>" + f.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") +
             "</tbody></table>";

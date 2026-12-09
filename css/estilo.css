@@ -166,7 +166,7 @@ table.lista td.cuando { white-space:nowrap; color:var(--guinda); font-weight:bol
 
 /* El congreso en cifras */
 #l-cifras h2 { margin-top:28px; }
-table.cifras { border-collapse:collapse; width:100%; max-width:760px; margin:14px 0 22px; font-size:.95rem; }
+table.cifras { display:table; border-collapse:collapse; width:100%; max-width:760px; margin:14px 0 22px; font-size:.95rem; }
 table.cifras caption { text-align:left; color:var(--gris); padding-bottom:6px; }
 table.cifras th { background:var(--guinda); color:#fff; text-align:left; padding:7px 10px; }
 table.cifras td { padding:6px 10px; border-bottom:1px solid var(--linea); }
@@ -222,3 +222,10 @@ footer b { color:var(--guinda); }
   nav.barra, .pestanas, .buscar, .estrella, .lateral, .acciones-t, footer .creditos { display:none !important; }
   .memorias { grid-template-columns:1fr; }
 }
+
+/* referencias de "El congreso en cifras" */
+ol.refs-cifras { font-size:.9rem; padding-left:1.6em; }
+ol.refs-cifras li { margin:.25em 0; overflow-wrap:anywhere; }
+table.cifras td { vertical-align:top; }
+table.cifras.normativa { max-width:none; font-size:.88rem; }
+table.cifras.normativa td + td, table.cifras.normativa th + th { text-align:left; white-space:normal; }
